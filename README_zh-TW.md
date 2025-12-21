@@ -1,22 +1,31 @@
 # Video-Toolbox 視訊工具箱
 
-![版本](https://img.shields.io/badge/版本-1.2-blue.svg)
+![版本](https://img.shields.io/badge/版本-1.7-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10+-green.svg)
 ![平台](https://img.shields.io/badge/平台-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
 ![授權](https://img.shields.io/badge/授權-MIT-orange.svg)
 
-> [English Documentation](./README.md)
+> [English](./README.md)
 
-一個功能強大的 FFmpeg 批次影片處理自動化工具，提供雙語命令列介面。
+一個輕量化但是功能強大的 FFmpeg 批次影片自動化處理工具，支援 Win、MacOS、Linux 等多平台，並提供操作簡便的雙語命令列介面。
 
 ---
 
 ## 功能特色
 
-### 影片補幀 (Frame Interpolation)
+### AI 與傳統影片補幀
 
-- 使用 AI 動態補償技術 (`minterpolate`) 生成流暢畫面
-- 目標幀率選項：**24 fps** (電影感)、**30 fps** (標準)、**60 fps** (流暢)
+- **AI 補幀 (RIFE)**
+  - **高品質**：採用 Real-Time Intermediate Flow Estimation (NCNN/Vulkan) 技術，提供卓越的畫面流暢度。
+  - **自動部署**：程式會在首次執行時自動檢測、下載並配置 RIFE 模型 (約 50MB)，完全無需手動安裝。
+  - **硬體加速**：利用 Vulkan 進行 GPU 加速推論。
+  - **輸出效果**：將來源幀率倍增 (例如：30fps → 60fps)。
+
+- **傳統補幀**
+  - 使用 FFmpeg 的 `minterpolate` 濾鏡 (基於 CPU 運算)。
+  - 目標幀率選項：**24 fps** (電影感)、**30 fps** (標準)、**60 fps** (流暢)。
+
+- **RIFE ncnn Vulkan** (由應用程式自動管理與下載)
 
 ### 影片轉檔與編碼
 
@@ -79,13 +88,13 @@ chmod +x start.sh
 
 ### 操作流程
 
-1. **選擇語言** - 啟動時選擇 English 或繁體中文
-2. **輸入來源路徑** - 單一檔案或資料夾 (支援遞迴處理)
-3. **輸入輸出路徑** - 目的資料夾 (預設為 output 資料夾)
+1. **選擇語言** - 語系選擇（英文或正體中文）
+2. **輸入來源路徑** - 將欲處理的單一檔案或資料夾 拖曳至視窗內 (支援批次處理)
+3. **輸入輸出路徑** - 輸入目的地資料夾，或按下 Enter 使用預設的 output 資料夾
 4. **選擇功能** - 補幀、轉檔或音訊擷取
 5. **選擇硬體** - CPU 或 GPU (NVIDIA NVENC)
-6. **設定參數** - 目標幀率或輸出格式
-7. **確認並執行** - 檢視設定後開始處理
+6. **設定參數** - 目標幀率或輸出格式等
+7. **確認並執行** - 檢視設定確認無誤後，開始處理
 8. **查看報告** - 檢視成功/失敗統計
 
 ---

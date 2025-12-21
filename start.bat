@@ -6,7 +6,7 @@ chcp 65001 >nul
 
 echo ==========================================
 echo        FFMPEG Automation Launcher
-echo        AIGC Engineering Toolkit v1.3
+echo        AIGC Engineering Toolkit v1.7
 echo ==========================================
 echo.
 echo Select Language / 選擇語言:
@@ -28,6 +28,12 @@ where python >nul 2>nul
 if %errorlevel% neq 0 (
     echo [Error] Python is not found in PATH!
     echo Please install Python 3.10+ and add it to PATH.
+    pause
+    exit /b
+)
+
+if not exist "main.py" (
+    echo [Error] main.py not found in the current directory!
     pause
     exit /b
 )

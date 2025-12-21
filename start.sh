@@ -4,7 +4,7 @@ cd "$(dirname "$0")" || exit
 
 echo "=========================================="
 echo "      FFMPEG Automation Launcher"
-echo "      (macOS / Linux Support) v1.3"
+echo "      (macOS / Linux Support) v1.7"
 echo "=========================================="
 echo ""
 echo "Please select language / 請選擇語言:"
@@ -26,6 +26,12 @@ echo "[System] Checking environment..."
 if ! command -v python3 &> /dev/null; then
     echo "[Error] Python 3 could not be found."
     echo "Please install Python 3 and try again."
+    exit 1
+fi
+
+if [ ! -f "main.py" ]; then
+    echo "[Error] main.py not found in the current directory!"
+    echo "Please ensure you have main.py in the same folder."
     exit 1
 fi
 

@@ -1,22 +1,31 @@
 # Video-Toolbox
 
-![Version](https://img.shields.io/badge/version-1.2-blue.svg)
+![Version](https://img.shields.io/badge/version-1.7-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10+-green.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
 ![License](https://img.shields.io/badge/license-MIT-orange.svg)
 
-> [繁體中文說明文件](./README_zh-TW.md)
+> [繁體中文](./README_zh-TW.md)
 
-A powerful FFmpeg-based batch video processing automation tool with a bilingual CLI interface.
+A lightweight yet powerful FFmpeg automation tool for batch video processing. Supports Windows, macOS, and Linux with an easy-to-use bilingual CLI.
 
 ---
 
 ## Features
 
-### Video Frame Interpolation
+### AI & Classic Frame Interpolation
 
-- Generate smooth motion with AI-powered frame interpolation (`minterpolate`)
-- Target FPS options: **24 fps** (cinematic), **30 fps** (standard), **60 fps** (smooth)
+- **AI Interpolation (RIFE)**
+  - **High Quality**: Uses Real-Time Intermediate Flow Estimation (NCNN/Vulkan) for superior smoothness.
+  - **Automatic Setup**: The tool automatically detects, downloads, and configures the RIFE models (~50MB) on the first run—no manual installation required.
+  - **Hardware Acceleration**: Utilizes Vulkan for GPU-accelerated inference.
+  - **Output**: Doubles the source frame rate (e.g., 30fps → 60fps).
+
+- **Classic Interpolation**
+  - Uses FFmpeg's `minterpolate` filter (CPU-based).
+  - Target FPS options: **24 fps** (cinematic), **30 fps** (standard), **60 fps** (smooth).
+
+- **RIFE ncnn Vulkan** (Auto-managed and downloaded by the application)
 
 ### Video Conversion & Transcoding
 
@@ -79,14 +88,14 @@ The launcher will automatically:
 
 ### Workflow
 
-1. **Select Language** - Choose English or Traditional Chinese at startup
-2. **Enter Input Path** - Single file or folder (recursive processing supported)
-3. **Enter Output Path** - Destination folder (defaults to output folder)
-4. **Choose Function** - Interpolation, Conversion, or Audio Extraction
-5. **Select Hardware** - CPU or GPU (NVIDIA NVENC)
-6. **Configure Options** - FPS or output format
-7. **Confirm & Execute** - Review settings and start processing
-8. **View Report** - See success/failure statistics
+1. **Select Language** - Choose between English or Traditional Chinese.
+2. **Enter Input Path** - Drag and drop a file or folder into the window (supports batch processing).
+3. **Enter Output Path** - Specify a destination folder, or simply press Enter to use the default output folder.
+4. **Choose Function** - Choose Frame Interpolation, Conversion, or Audio Extraction.
+5. **Select Hardware** - Choose CPU mode or GPU acceleration (NVIDIA NVENC).
+6. **Configure Options** - Set target FPS, output format, etc.
+7. **Confirm & Execute** - Review your settings and start the process.
+8. **View Report** - Check the summary and success/failure statistics.
 
 ---
 
